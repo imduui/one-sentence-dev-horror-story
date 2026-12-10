@@ -26,6 +26,12 @@ def main() -> int:
     if STORY.count(".") != 1 or not STORY.endswith("."):
         print("error: story must be exactly one sentence", file=sys.stderr)
         return 1
+    if "\n" in STORY or "\r" in STORY:
+        print("error: story must be a single line", file=sys.stderr)
+        return 1
+    if any(ord(ch) < 32 for ch in STORY):
+        print("error: story contains control characters", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
